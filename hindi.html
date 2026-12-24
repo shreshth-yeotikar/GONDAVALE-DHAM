@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>गोंदवले धाम | हरिहाट</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="logo-dham.jpg" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.14);
+        --glass-bg-hover: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.28);
+        --glass-blur: 14px;
+        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+
+        --accent-gold: #fbbf24;
+        --accent-saffron: #f97316;
+        --text-light: #ffffff;
+        --text-soft: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text-light);
+        min-height: 100vh;
+        line-height: 1.65;
+        overflow-x: hidden;
+
+        background-color: #1f1209;
+        background-image:
+          radial-gradient(
+            circle at 18% 20%,
+            rgba(249, 115, 22, 0.55),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 82% 28%,
+            rgba(251, 191, 36, 0.4),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 50% 85%,
+            rgba(124, 45, 18, 0.65),
+            transparent 55%
+          ),
+          linear-gradient(135deg, #1b0f26 0%, #3b1720 48%, #1e1326 100%);
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .brand {
+        text-decoration: none;
+        position: relative;
+        left: 20px;
+        top: 8px;
+        color: gold;
+      }
+      .nav-links {
+        margin-top: 4%;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        list-style: none;
+        padding: 35px 10px;
+      }
+      .nav-links > li > a {
+        color: #ffffff;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero p {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: var(--text-soft);
+        font-size: 1.05rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1f1209;
+        background: linear-gradient(
+          135deg,
+          var(--accent-gold),
+          var(--accent-saffron)
+        );
+        box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(249, 115, 22, 0.5);
+      }
+
+      .btn-glass {
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--text-light);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--glass-border);
+        transition: background 0.25s ease;
+        cursor: pointer;
+      }
+
+      .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .section-tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      .section-title {
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .section-box {
+        padding: 32px;
+      }
+
+      .blank-space {
+        min-height: 150px;
+        padding: 22px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.16);
+        border: 1.5px dashed rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.72);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .blank-space-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 22px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 22px;
+      }
+
+      .sub-card {
+        padding: 22px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .sub-card h3 {
+        font-size: 1.12rem;
+        color: var(--accent-gold);
+        margin-bottom: 12px;
+      }
+
+      .quote-banner {
+        padding: 20px 24px;
+        border-radius: 14px;
+        background: rgba(251, 191, 36, 0.12);
+        border-left: 4px solid var(--accent-gold);
+        margin-bottom: 22px;
+        font-style: italic;
+        color: var(--text-soft);
+      }
+
+      footer {
+        width: 92%;
+        max-width: 1120px;
+        margin: 0 auto 28px;
+        padding: 22px 24px;
+        text-align: center;
+        color: var(--text-soft);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .navbar {
+          justify-content: center;
+          padding: 14px 16px;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+
+        .section-box {
+          padding: 22px 18px;
+        }
+
+        .hero {
+          padding: 36px 18px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .section-title {
+          font-size: 1.45rem;
+        }
+      }
+
+      dialog.dialog-box {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: fit-content;
+        height: fit-content;
+        padding: 20px 24px;
+        border: 1px solid #d4a359;
+        border-radius: 12px;
+        background: #fff8ee;
+        color: #1e1326;
+        text-align: center;
+      }
+
+      dialog.dialog-box:not([open]) {
+        display: none;
+      }
+
+      dialog.dialog-box[open] {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      dialog.dialog-box::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .select-lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        position: sticky;
+        float: inline-end;
+        margin-right: 5%;
+      }
+
+      .select-lang button {
+        border: none;
+        background: transparent;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .select-lang button:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .select-lang button.active {
+        background: #ff9800;
+        color: #1e1326;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- नेविगेशन पट्टी -->
+    <nav class="navbar">
+      <span class="brand">
+        <div class="brand-icon">ॐ</div>
+        <span class="brand-title">गोंदवले धाम</span>
+      </span>
+
+      <span class="select-lang">
+        <button class="lang_hinglish" onclick="change_lang()">hing</button>
+        <button class="lang_hindi" onclick="change_bhasha()">हिन्</button>
+      </span>
+
+      <ul class="nav-links">
+        <li><a href="#home">मुखपृष्ठ</a></li>
+        <li><a href="#harihaat">हरिहाट</a></li>
+        <li><a href="#samsya-charcha">समस्या चर्चा</a></li>
+        <li><a href="#niti-vachan">नीति-वचन की कहानियाँ</a></li>
+      </ul>
+    </nav>
+
+    <!-- मुख्य पृष्ठ की सामग्री -->
+    <main class="container">
+      <!-- स्वागत अनुभाग -->
+      <section id="home" class="glass-card hero">
+        <div class="mantra-badge">॥ श्री राम जय राम जय जय राम ॥</div>
+        <h1>गोंदवले धाम</h1>
+        <p>
+          भक्ति, नामस्मरण और शाश्वत ज्ञान को समर्पित एक शांत आध्यात्मिक धाम।
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#harihaat" class="btn-primary">हरिहाट के बारे में जानें</a>
+          <a href="#niti-vachan" class="btn-glass">नीति-वचन पढ़ें</a>
+        </div>
+      </section>
+
+      <section id="harihaat" class="glass-card section-box">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">खंड ०१</span>
+            <h2 class="section-title">हरिहाट के बारे में</h2>
+          </div>
+        </div>
+
+        <!-- हरिहाट की सामग्री -->
+        <div class="blank-space">
+          <span class="blank-space-label">हरिहाट — भक्ति का अनूठा मेला</span>
+          <p>
+            हरिहाट में “हरि” का अर्थ भगवान और “हाट” का अर्थ बाज़ार या मेला है।
+            हरिहाट इंदौर स्थित गोंदवले धाम में प्रतिवर्ष आयोजित होने वाला भक्ति
+            और आध्यात्म का अनूठा उत्सव है—यहाँ वस्तुओं का नहीं, बल्कि भक्ति का
+            आदान-प्रदान होता है।<br />
+            यह उत्सव श्री ब्रह्मचैतन्य गोंदवलेकर महाराज की पुण्यतिथि के अवसर पर
+            इंदौर के प्रजापत नगर स्थित श्री क्षेत्र गोंदवले धाम में सद्गुरु श्री
+            श्रीराम कोकजे गुरुजी के सान्निध्य में मनाया जाता है।<br />
+            हरिहाट में क्या होता है? यह मेला नवविधा भक्ति (भक्ति के नौ रूपों) पर
+            आधारित है। यहाँ विभिन्न भावों के माध्यम से राम-नाम और सेवा का अनुभव
+            कराया जाता है:<br />
+          </p>
+          <h4 style="color: var(--accent-gold)">
+            १. देवी-देवताओं के मंदिरों के दर्शन:
+          </h4>
+          धाम स्थित मंदिरों में दर्शन।
+          <h4 style="color: var(--accent-gold)">२. गोसेवा परियोजना:</h4>
+          गौसेवा से जुड़ी गतिविधियाँ।
+          <h4 style="color: var(--accent-gold)">
+            ३. अखंड रामधुन और नाम-संकीर्तन:
+          </h4>
+          निरंतर राम-नाम का गान।
+          <h4 style="color: var(--accent-gold)">४. पादुका अभिषेक:</h4>
+          महाराज जी की चरण-पादुकाओं का अभिषेक।
+          <h4 style="color: var(--accent-gold)">
+            ५. सत्संग और आध्यात्मिक चर्चा:
+          </h4>
+          गुरुजी और भक्तों के साथ विचार-विमर्श।
+          <h4 style="color: var(--accent-gold)">६. मौन नाम-स्मरण:</h4>
+          शांत भाव से बैठकर मौन जप।
+          <h4 style="color: var(--accent-gold)">७. संत-संगति और गुरु-दर्शन:</h4>
+          पूज्य गुरुजी का सान्निध्य और दर्शन।
+          <h4 style="color: var(--accent-gold)">
+            ८. यज्ञ-कर्म और पूजन-पद्धति:
+          </h4>
+          वैदिक यज्ञ और पूजा-विधि।
+          <h4 style="color: var(--accent-gold)">९. अखंड हनुमान चालीसा:</h4>
+          निरंतर हनुमान चालीसा का पाठ।
+        </div>
+
+        <!-- मुख्य विशेषताएँ -->
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>मुख्य विशेषताएँ</h3>
+            <div class="blank-space" style="min-height: 110px">
+              <!-- मुख्य विशेषताएँ यहाँ लिखें -->
+
+              <h3>मुख्य उपदेश</h3>
+              <h4 style="color: var(--accent-gold)">
+                • अखंड नामस्मरण (राम-नाम जप):
+              </h4>
+              महाराज जी ने “श्री राम जय राम जय जय राम” मंत्र को सबसे सरल और
+              प्रभावशाली साधना बताया। उनका कहना था कि नाम-जप इस प्रकार करना
+              चाहिए कि उसकी ध्वनि स्वयं अपने कानों को सुनाई दे। इससे मन की
+              एकाग्रता बढ़ती है।<br />
+              <h4 style="color: var(--accent-gold)">
+                • सही समय की प्रतीक्षा न करें:
+              </h4>
+              जो व्यक्ति सोचता है कि “पहले परिस्थितियाँ ठीक हो जाएँ, फिर
+              नाम-स्मरण करूँगा,” वह कभी नाम-स्मरण शुरू ही नहीं कर पाता। मन में
+              संदेह हो या कठिन समय चल रहा हो, फिर भी नाम-स्मरण बंद नहीं करना
+              चाहिए।<br />
+              <h4 style="color: var(--accent-gold)">• तीन आवश्यक नियम:</h4>
+              उन्होंने भक्तों को तीन सरल नियम बताए—नियमित उपासना (सगुणोपासना),
+              बिना किसी भेदभाव के सभी को भोजन कराना (अन्नदान) और निरंतर राम-नाम
+              जप।<br />
+              <h4 style="color: var(--accent-gold)">
+                • गृहस्थ जीवन छोड़ने की आवश्यकता नहीं:
+              </h4>
+              उनके अनुसार घर-परिवार छोड़ देने मात्र से वैराग्य नहीं आता। अपने
+              सांसारिक दायित्व ईमानदारी से निभाएँ, लेकिन “मैं कर रहा हूँ” और “यह
+              मेरा है” का भाव श्रीराम को समर्पित कर दें।<br />
+              <h4 style="color: var(--accent-gold)">
+                • संतोष और ईश्वर की इच्छा:
+              </h4>
+              जीवन में आने वाले सुख-दुःख को प्रभु की इच्छा मानकर स्वीकार करें।
+              उन्होंने कहा कि यदि परिवार की आवश्यकताएँ सम्मान और संस्कारों के
+              साथ पूरी हो रही हैं, तो वही व्यक्ति वास्तव में समृद्ध है।<br />
+              <h4 style="color: var(--accent-gold)">
+                • प्रेम, करुणा और गौ-रक्षा:
+              </h4>
+              सभी के साथ मधुर व्यवहार करें और प्रेमभाव रखें। अकाल के समय
+              उन्होंने हज़ारों लोगों को काम और भोजन उपलब्ध कराया तथा गौ-रक्षा पर
+              विशेष बल दिया।
+            </div>
+          </div>
+        </div>
+
+        <br />
+      </section>
+
+      <!-- ===========================================
+        Image marque: All Maharaj Images in left to right hovering 
+        ===============================================-->
+
+      <marquee direction="right" scrollamount="12">
+        <img
+          src="imgs/guruji1.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src="imgs/maharaj1.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src="imgs/guruji2.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            object-position: 75% center;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src="imgs/maharaj2.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+      </marquee>
+
+      <!-- ===============================================================
+         खंड २: समस्या चर्चा के बारे में
+         =============================================================== -->
+      <section id="samsya-charcha" class="glass-card section-box">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">खंड ०२</span>
+            <h2 class="section-title">समस्या चर्चा के बारे में</h2>
+          </div>
+        </div>
+
+        <!-- समस्या चर्चा की सामग्री -->
+        <div class="blank-space">
+          <span class="blank-space-label">समस्या चर्चा</span>
+          <p>
+            <!-- यहाँ शीर्षक आएगा -->
+            “समस्या चर्चा” का अर्थ है—समस्याओं पर विचार-विमर्श। यह ऐसा मंच है
+            जहाँ आप अपनी दैनिक या आध्यात्मिक कठिनाइयों पर खुलकर बात कर सकते हैं
+            और उनके व्यावहारिक तथा धार्मिक दृष्टिकोण से समाधान समझ सकते हैं।
+          </p>
+          <h4 style="color: var(--accent-gold)">
+            यहाँ किस प्रकार की बातें होती हैं?
+          </h4>
+          <span>
+            <h3 style="color: #e8a86b">• दैनिक जीवन और पारिवारिक समस्याएँ:</h3>
+            घर-परिवार के मतभेद, तनाव, चिंता या जीवन के किसी कठिन निर्णय के समय
+            मन को शांत रखने के उपाय।<br />
+            <h3 style="color: #e8a86b">• साधना और भक्ति से जुड़े प्रश्न:</h3>
+            जैसे—“नाम-जप करते समय मन भटकता है, तो क्या करें?” या “गृहस्थी और
+            नौकरी के बीच भक्ति के लिए समय कैसे निकालें?”<br />
+            <h3 style="color: #e8a86b">
+              • गोंदवलेकर महाराज की शिक्षाओं पर आधारित मार्गदर्शन:
+            </h3>
+            गोंदवले धाम की परंपरा में बड़ी से बड़ी समस्या का समाधान भी राम-नाम,
+            संतोष और विवेक के साथ खोजने पर बल दिया जाता है। यहाँ चमत्कार या
+            अंधविश्वास के बजाय मन को दृढ़ बनाने वाली सीख दी जाती है।<br />
+          </span>
+        </div>
+
+        <!-- Discussion विषय १ -->
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>विषय १</h3>
+            <div class="blank-space" style="min-height: 120px">
+              <!-- विषय १ की सामग्री -->
+              <h3>उदाहरण:</h3>
+              <h3>
+                आज की समस्या (प्रश्न): “मैं पूरे मन से भगवान का नाम लेना चाहता
+                हूँ। लेकिन जैसे ही शांत होकर नामस्मरण के लिए बैठता हूँ, मन अधूरे
+                कामों, पुरानी बातों और आने वाले कल की चिंताओं में भटकने लगता है।
+                कई बार लगता है कि जब ध्यान ही नहीं लग रहा, तो नाम लेने का क्या
+                लाभ? क्या मैं केवल अपना समय व्यर्थ कर रहा हूँ?”
+              </h3>
+              <h3>चर्चा:</h3>
+              <p>
+                जब मन अशांत हो, तब क्या करें? यदि आपके मन में भी कभी ऐसा विचार
+                आया है, तो सबसे पहले यह समझ लीजिए कि यह कमजोरी नहीं है; यह लगभग
+                हर साधक की साधना-यात्रा का शुरुआती चरण है। हम अक्सर यह मान लेते
+                हैं कि पहले मन पूरी तरह शांत होगा, सारे विचार रुक जाएँगे और फिर
+                हम सहजता से नाम-स्मरण कर पाएँगे। ऐसा न होने पर मन में अपराध-बोध
+                होने लगता है। धीरे-धीरे व्यक्ति माला रख देता है और सोचता है, “जब
+                मन लगेगा, तब फिर से शुरू करूँगा।” श्री ब्रह्मचैतन्य गोंदवलेकर
+                महाराज ने इस सोच को बदलते हुए सरल और मन को शांति देने वाली सीख
+                दी। एकाग्रता साधना की शुरुआत की शर्त नहीं, बल्कि अभ्यास का फल
+                है। मन शांत हो तभी नाम लेना आवश्यक नहीं; मन चंचल है, इसलिए उसे
+                नाम का सहारा देना आवश्यक है। जैसे किसी छोटे बच्चे को डाँटकर एक
+                जगह बैठाना कठिन होता है, लेकिन उसके हाथ में उसका प्रिय खिलौना दे
+                दिया जाए तो वह स्वयं उसमें रम जाता है। उसी प्रकार मन को खाली
+                छोड़ने पर वह इधर-उधर भटकता है। उसे नाम-स्मरण का कार्य दीजिए।
+                महाराज की सीख से जीवन में ये चार सरल बदलाव अपनाएँ:
+              </p>
+              <h4>
+                १. विचारों से लड़िए नहीं और उन्हें कहानी का रूप मत दीजिए।
+                नामस्मरण के बीच कोई पुराना या अनचाहा विचार आए, तो स्वयं पर क्रोध
+                न करें। महाराज की सीख के अनुसार, किसी विचार को बढ़ावा न दें और
+                उसके बारे में कल्पनाएँ न बुनें। जिस विचार पर आप अधिक ध्यान नहीं
+                देते, वह कुछ समय बाद स्वयं ही शांत हो जाता है।
+              </h4>
+              <h4>
+                २. सीधे मौन साधने के पीछे न भागें; पहले वाणी और श्रवण को जोड़ें।
+                मन को बलपूर्वक शांत करना थका देने वाला होता है। महाराज ने सरल
+                उपाय बताया—आरंभ में वाणी से नाम-जप करें और अपने ही कानों से उस
+                ध्वनि को सुनें। जब वाणी नाम लेती है और कान उसे सुनते हैं, तो
+                भटकते मन को लौटने का स्पष्ट आधार मिल जाता है।
+              </h4>
+              <h4>
+                ३. केवल आसन पर बैठकर ही नहीं, दिनभर के छोटे-छोटे कार्यों में भी
+                अनुसंधान बनाए रखें। यदि सुबह पंद्रह मिनट नाम-जप किया जाए और शेष
+                दिन मन पूरी तरह भटकता रहे, तो साधना के समय शांति पाना कठिन हो
+                सकता है। महाराज उठने, बैठने, पढ़ने और बातचीत करने जैसे दैनिक
+                कार्यों को श्रीराम के स्मरण से जोड़ने की सीख देते थे। इस निरंतर
+                स्मरण को उन्होंने अनुसंधान कहा है।
+              </h4>
+              <h4>
+                ४. आज की गिनती नहीं, आज की उपस्थिति को महत्व दें। हम अक्सर अपनी
+                साधना को इस आधार पर मापते हैं कि आज मन में कितने कम विचार आए। यह
+                सही मापदंड नहीं है। जिस दिन मन सबसे अधिक भटका हो, फिर भी आपने
+                नाम-स्मरण नहीं छोड़ा, उस दिन आपकी श्रद्धा और दृढ़ हुई है। एक बात
+                याद रखें—नाम को ऐसी रस्सी मानिए जिसका दूसरा सिरा भगवान के हाथ
+                में है। कभी परिस्थितियों की हवा तेज़ होती है, तो कभी मन में बहुत
+                हलचल होती है; फिर भी आप उस रस्सी को थामे रहते हैं। यही आपको
+                धीरे-धीरे प्रभु के निकट ले जाती है। इसलिए अगली बार जब हाथ में
+                माला हो और मन बाज़ार या कार्यालय के कामों तक पहुँच जाए, तो स्वयं
+                को दोष न दें। सहज भाव से फिर नाम-स्मरण में लौट आएँ।
+              </h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+         Marqee: Dhaaamm ki picss 
+         ================================================================-->
+      <marquee direction="right" scrollamount="12">
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            object-position: 75% center;
+            margin-right: 15px;
+          "
+        />
+
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+      </marquee>
+
+      <!-- ===============================================================
+         खंड ३: नीति-वचन की कहानियाँ
+         =============================================================== -->
+      <section id="niti-vachan" class="glass-card section-box">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">खंड ०३</span>
+            <h2 class="section-title">
+              नीति-वचन की कहानियाँ (नीति वचन कहानियाँ)
+            </h2>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <!-- यहाँ सुविचार लिखें -->
+          <i
+            >परिस्थितियों के बदलने की प्रतीक्षा मत कीजिए—हर दिन नाम-स्मरण के साथ
+            शांति की ओर एक कदम बढ़ाइए, मार्ग स्वयं बनता जाएगा।</i
+          >
+        </div>
+
+        <!-- कहानी कार्ड -->
+        <div class="grid-3">
+          <article class="sub-card">
+            <h3>कहानी १: सच्चे भाव से राम-नाम</h3>
+            <div class="blank-space" style="min-height: 160px">
+              <!-- कहानी १ यहाँ लिखें -->
+              एक बार गोंदवले में श्री ब्रह्मचैतन्य गोंदवलेकर महाराज के पास एक
+              भक्त आया। उसके चेहरे पर चिंता और उलझन थी। महाराज ने मुस्कराकर उसे
+              बैठने के लिए कहा और पूछा कि उसका मन इतना परेशान क्यों है। भक्त ने
+              हाथ जोड़कर कहा, “महाराज, मैं प्रतिदिन सुबह-शाम ‘श्री राम जय राम जय
+              जय राम’ का जप करता हूँ। लेकिन सच कहूँ तो जप करते समय मेरा मन
+              इधर-उधर भटकता रहता है। कभी घर की चिंता सताती है, तो कभी काम की।
+              मुझे लगता है कि पूरे भाव के बिना भगवान का नाम लेना केवल दिखावा है।
+              क्या मुझे ऐसा जप बंद कर देना चाहिए?” वहाँ उपस्थित सभी लोग महाराज
+              का उत्तर सुनने के लिए शांत हो गए। महाराज ने प्रेमपूर्वक भक्त की ओर
+              देखकर कहा, “यदि अभी तुम्हारे मन में पूरा भाव नहीं जाग रहा है और
+              तुम भगवान को याद करने का कोई दूसरा मार्ग भी नहीं अपनाना चाहते, तो
+              जप छोड़कर क्या करोगे?” भक्त मौन रहा। तब महाराज ने समझाया, “जिस
+              प्रकार कोई आदत धीरे-धीरे स्वभाव बन जाती है, उसी प्रकार नाम लेना
+              कभी मत छोड़ो। मन भटके, तब भी प्रतिदिन नियमपूर्वक राम-नाम लेते रहो।
+              एक दिन तुम्हारे भीतर से सच्ची पुकार अवश्य निकलेगी और हृदय से लिया
+              गया एक सच्चा राम-नाम भी लाखों बार किए गए जप के समान हो जाएगा।” यह
+              सुनकर भक्त का मन हल्का हो गया। उसने समझ लिया कि शुरुआत में मन का
+              चंचल होना कोई बाधा नहीं है; निरंतर अभ्यास ही एक दिन सच्ची भक्ति तक
+              पहुँचाता है।
+              <h3>इस कहानी का नीति-वचन है:</h3>
+              <p>
+                “चाहे शुरुआत में मन पूरी तरह न लगे, फिर भी अच्छे कार्यों और
+                भगवान के नाम-स्मरण का नियम कभी न छोड़ें, क्योंकि निरंतर अभ्यास
+                से ही एक दिन हृदय से सच्ची पुकार निकलती है।”
+              </p>
+            </div>
+          </article>
+
+          <article class="sub-card">
+            <h3>कहानी २: अन्नदान और सच्ची सेवा</h3>
+            <div class="blank-space" style="min-height: 160px">
+              <!-- कहानी २ यहाँ लिखें -->
+              एक बार गोंदवले में भीषण सूखा पड़ा और आसपास के गाँवों में अनाज की
+              भारी कमी हो गई। परेशान लोग श्री ब्रह्मचैतन्य गोंदवलेकर महाराज के
+              पास पहुँचे। महाराज ने तुरंत मठ में सभी के लिए भोजन की व्यवस्था
+              शुरू करवाई और भक्तों से कहा कि कोई भी व्यक्ति भूखा न लौटे।
+              प्रतिदिन सैकड़ों लोग वहाँ भोजन करने आते थे। एक दिन एक धनी व्यक्ति
+              मठ में आया और उसने बड़ी मात्रा में अनाज तथा धन अर्पित किया। दान
+              देते समय उसके चेहरे पर थोड़ा गर्व था। उसने कहा, “महाराज, मैंने
+              इतना दान दिया है कि कई दिनों तक सभी का पेट भर जाएगा। मुझे लगता है
+              कि इससे बड़ा पुण्य कोई नहीं होगा।” महाराज मुस्कराए और उसे रसोई के
+              पास ले गए। वहाँ एक निर्धन वृद्ध महिला बैठी थीं, जो प्रतिदिन सुबह
+              आकर बिना कुछ कहे सबके लिए रोटियाँ बेलतीं और बर्तन साफ़ करने में
+              सहायता करती थीं। उनके पास दान देने के लिए एक पैसा भी नहीं था, फिर
+              भी उनके चेहरे पर गहरी शांति और प्रेम था। महाराज ने धनी व्यक्ति से
+              प्रेमपूर्वक कहा, “तुम्हारा दान उपयोगी है और इससे लोगों की भूख
+              मिटेगी। लेकिन यदि दान के साथ ‘मैंने किया’ का अहंकार जुड़ जाए, तो
+              वह केवल लेन-देन बनकर रह जाता है। ये माता बिना किसी स्वार्थ और गर्व
+              के, भगवान का स्मरण करते हुए सेवा कर रही हैं। सच्ची सेवा वही है जो
+              अहंकार छोड़कर प्रेम से की जाए।” धनी व्यक्ति को अपनी भूल समझ में आ
+              गई। उसने झुककर महाराज और उस वृद्ध महिला, दोनों को प्रणाम किया तथा
+              आगे से विनम्रता के साथ सेवा करने का संकल्प लिया।
+              <h3>इस कहानी का नीति-वचन है:</h3>
+              <p>
+                “दान और सेवा का सच्चा फल तभी मिलता है, जब उनमें अहंकार न हो,
+                बल्कि हृदय में विनम्रता, प्रेम और भगवान का स्मरण हो।”
+              </p>
+            </div>
+          </article>
+
+          <article class="sub-card">
+            <h3>कहानी ३: संतोष में ही सच्चा सुख</h3>
+            <div class="blank-space" style="min-height: 160px">
+              <!-- कहानी ३ यहाँ लिखें -->
+              एक बार गोंदवले में एक व्यापारी श्री ब्रह्मचैतन्य गोंदवलेकर महाराज
+              के दर्शन करने आया। उसके पास अच्छा घर, कारोबार और सभी सुख-सुविधाएँ
+              थीं, फिर भी उसके चेहरे पर हमेशा बेचैनी रहती थी। प्रणाम करके उसने
+              पूछा, “महाराज, मैंने बहुत मेहनत से सब कुछ कमाया है, लेकिन मन को एक
+              पल की भी शांति नहीं मिलती। हमेशा लगता है कि अभी कुछ और पाना बाकी
+              है।” महाराज ने मुस्कराकर पास रखा पानी का एक लोटा मँगवाया और
+              व्यापारी से उसे पूरा भरने को कहा। व्यापारी ने लोटा भर दिया, लेकिन
+              महाराज ने कहा, “और पानी डालो।” जैसे ही उसने और पानी डाला, पानी
+              बाहर बहने लगा। व्यापारी रुक गया और बोला, “महाराज, इसमें अब और पानी
+              नहीं समा सकता; यह पूरा भर चुका है।” तब महाराज ने प्रेमपूर्वक
+              समझाया, “देखो, जब तक तुम अपने मन में इच्छाओं का पात्र बड़ा करते
+              रहोगे, तब तक कितना भी मिल जाए, वह कम ही लगेगा। आवश्यकता पूरी होने
+              के बाद भी जब हम दूसरों से तुलना करके अधिक पाने की दौड़ में लगे
+              रहते हैं, तो मन की शांति खो देते हैं।” व्यापारी ने ध्यान से सुना
+              और पूछा कि इस बेचैनी का उपाय क्या है। महाराज बोले, “अपना परिश्रम
+              ईमानदारी से करो, लेकिन भगवान ने जो दिया है, उसके लिए प्रतिदिन हृदय
+              से धन्यवाद दो। जब मन में संतोष और राम-नाम का सहारा आ जाता है, तब
+              थोड़े में भी पूर्ण सुख मिलने लगता है।” व्यापारी को अपनी भूल समझ
+              में आ गई। उसने शांत मन से महाराज का आशीर्वाद लिया और संतोषपूर्वक
+              जीवन बिताने का निश्चय किया।
+              <h3>इस कहानी का नीति-वचन है:</h3>
+              <p>
+                “सच्ची शांति और सुख अधिक वस्तुएँ इकट्ठी करने से नहीं, बल्कि जो
+                मिला है उसमें संतोष रखने और भगवान के प्रति कृतज्ञ रहने से
+                प्राप्त होते हैं।”
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- पादलेख -->
+    <footer class="glass-card">
+      <p><strong>गोंदवले धाम</strong> — शांति, भक्ति और ज्ञान को समर्पित</p>
+      <p style="margin-top: 6px; font-size: 0.82rem; opacity: 0.75">
+        &copy; सर्वाधिकार सुरक्षित — गोंदवले धाम २०२५–२६ ||
+        <i class="fa fa-github" aria-hidden="true"> shreshth-yeotikar</i>
+      </p>
+    </footer>
+
+    <script>
+      function change_lang() {
+        window.location.href = "index.html";
+      }
+
+      function change_bhasha() {
+        window.location.href = "hindi.html";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,790 @@
+<!doctype html>
+
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gondavale Dham | Harihaat</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="logo-dham.jpg" rel="shortcut icon" type="image/x-icon" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.14);
+        --glass-bg-hover: rgba(255, 255, 255, 0.2);
+        --glass-border: rgba(255, 255, 255, 0.28);
+        --glass-blur: 14px;
+        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+
+        --accent-gold: #fbbf24;
+        --accent-saffron: #f97316;
+        --text-light: #ffffff;
+        --text-soft: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text-light);
+        min-height: 100vh;
+        line-height: 1.65;
+        overflow-x: hidden;
+
+        background-color: #1f1209;
+        background-image:
+          radial-gradient(
+            circle at 18% 20%,
+            rgba(249, 115, 22, 0.55),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 82% 28%,
+            rgba(251, 191, 36, 0.4),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 50% 85%,
+            rgba(124, 45, 18, 0.65),
+            transparent 55%
+          ),
+          linear-gradient(135deg, #1b0f26 0%, #3b1720 48%, #1e1326 100%);
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .brand {
+        text-decoration: none;
+        position: relative;
+        left: 20px;
+        top: 8px;
+        color: gold;
+      }
+      .nav-links {
+        margin-top: 4%;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        list-style: none;
+        padding: 35px 10px;
+      }
+      .nav-links > li > a {
+        color: #ffffff;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero p {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: var(--text-soft);
+        font-size: 1.05rem;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1f1209;
+        background: linear-gradient(
+          135deg,
+          var(--accent-gold),
+          var(--accent-saffron)
+        );
+        box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(249, 115, 22, 0.5);
+      }
+
+      .btn-glass {
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--text-light);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--glass-border);
+        transition: background 0.25s ease;
+        cursor: pointer;
+      }
+
+      .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .section-tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      .section-title {
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .section-box {
+        padding: 32px;
+      }
+
+      .blank-space {
+        min-height: 150px;
+        padding: 22px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.16);
+        border: 1.5px dashed rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.72);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .blank-space-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 22px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 22px;
+      }
+
+      .sub-card {
+        padding: 22px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .sub-card h3 {
+        font-size: 1.12rem;
+        color: var(--accent-gold);
+        margin-bottom: 12px;
+      }
+
+      .quote-banner {
+        padding: 20px 24px;
+        border-radius: 14px;
+        background: rgba(251, 191, 36, 0.12);
+        border-left: 4px solid var(--accent-gold);
+        margin-bottom: 22px;
+        font-style: italic;
+        color: var(--text-soft);
+      }
+
+      footer {
+        width: 92%;
+        max-width: 1120px;
+        margin: 0 auto 28px;
+        padding: 22px 24px;
+        text-align: center;
+        color: var(--text-soft);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .navbar {
+          justify-content: center;
+          padding: 14px 16px;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+
+        .section-box {
+          padding: 22px 18px;
+        }
+
+        .hero {
+          padding: 36px 18px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .section-title {
+          font-size: 1.45rem;
+        }
+      }
+
+      dialog.dialog-box {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: fit-content;
+        height: fit-content;
+        padding: 20px 24px;
+        border: 1px solid #d4a359;
+        border-radius: 12px;
+        background: #fff8ee;
+        color: #1e1326;
+        text-align: center;
+      }
+
+      dialog.dialog-box:not([open]) {
+        display: none;
+      }
+
+      dialog.dialog-box[open] {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      dialog.dialog-box::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .select-lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        position: sticky;
+        float: inline-end;
+        margin-right: 5%;
+      }
+
+      .select-lang button {
+        border: none;
+        background: transparent;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .select-lang button:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .select-lang button.active {
+        background: #ff9800;
+        color: #1e1326;
+      }
+    </style>
+  </head>
+  <body>
+    <dialog id="box" class="dialog-box">
+      <h4 style="color: #1e1326">Select language (भाषा चूने):</h4>
+      <button onclick="hide_dialog()">Hinglish</button>
+      <button onclick="go_dialog()">हिन्दी</button>
+    </dialog>
+    <!-- 1. NAVIGATION BAR -->
+    <nav class="navbar">
+      <span class="brand">
+        <div class="brand-icon">ॐ</div>
+        <span class="brand-title">Gondavale Dham</span>
+      </span>
+      <span class="select-lang">
+        <button class="lang_hinglish" onclick="change_lang()">hing</button>
+        <button class="lang_hindi" onclick="change_bhasha()">हिन्</button>
+      </span>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#harihaat">Harihaat</a></li>
+        <li><a href="#samsya-charcha">Samasya Charcha</a></li>
+        <li><a href="#niti-vachan">Niti Vachan Stories</a></li>
+      </ul>
+    </nav>
+    <!-- MAIN PAGE CONTENT -->
+    <main class="container">
+      <!-- 2. WELCOME SECTION -->
+      <section class="glass-card hero" id="home">
+        <div class="mantra-badge">॥ श्री राम जय राम जय जय राम ॥</div>
+        <h1>Gondavale Dham</h1>
+        <p>
+          Ek aisi shaant jagah jahan aap Ram naam, bhakti aur zindagi ko behtar
+          banane wali simple baatein jaan sakte hain.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#harihaat"
+            >Harihaat ke baare mein jaaniye</a
+          >
+          <a class="btn-glass" href="#niti-vachan"
+            >Niti Vachan Stories padhein</a
+          >
+        </div>
+      </section>
+      <section class="glass-card section-box" id="harihaat">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 01</span>
+            <h2 class="section-title">About Harihaat (हरिहाट)</h2>
+          </div>
+        </div>
+        <!-- Harihaat Content -->
+        <div class="blank-space">
+          <span class="blank-space-label"
+            >Harihaat: Bhakti aur Seva ka Utsav</span
+          >
+          <p>
+            Harihaat, yani Hari ka haat — ek aisa bhakti-mela jahan cheezon ki
+            khareed-farokht nahi, balki prem, seva aur Ram naam ka anubhav hota
+            hai.
+          </p>
+          <p>
+            Gondavale Dham, Indore mein yeh utsav Shri Brahmachaitanya
+            Gondavalekar Maharaj ki punyatithi ke avsar par manaya jata hai.
+            Ismein bhakton ko Sadguru Shri Shriram Kokje Guruji ke margdarshan
+            mein bhakti aur seva se judne ka mauka milta hai.
+          </p>
+          <p>
+            Harihaat ka aadhar <strong>Navvidha Bhakti</strong> hai — yaani
+            Bhagwan se judne ke nau roop. Yahan in roopon ko alag-alag
+            activities ke zariye samjhaya aur anubhav karaya jata hai:
+          </p>
+          <h4 style="color: var(--accent-gold)">1. Dev-Devi Mandir Darshan</h4>
+          <p>Dham ke mandiron mein darshan karke prarthana karna.</p>
+          <h4 style="color: var(--accent-gold)">2. Goseva Prakalp</h4>
+          <p>Gau-seva se judi activities mein hissa lena.</p>
+          <h4 style="color: var(--accent-gold)">
+            3. Akhand Ramdhun aur Naam-Sankirtan
+          </h4>
+          <p>Milkar lagataar Ram naam ka jaap aur sankirtan karna.</p>
+          <h4 style="color: var(--accent-gold)">4. Paduka Abhishek</h4>
+          <p>Maharaj ji ki charan-padukaon ka poojan aur abhishek.</p>
+          <h4 style="color: var(--accent-gold)">
+            5. Satsang aur Aadhyatmik Charcha
+          </h4>
+          <p>Guruji aur anya bhakton ke saath achhe vicharon par baat karna.</p>
+          <h4 style="color: var(--accent-gold)">6. Maun Naam-Smaran</h4>
+          <p>Shaant hokar mann hi mann Ram naam ka smaran karna.</p>
+          <h4 style="color: var(--accent-gold)">
+            7. Sant-Sangati aur Guru Darshan
+          </h4>
+          <p>Sant-jano ki sangat aur Pujya Guruji ke darshan ka avsar.</p>
+          <h4 style="color: var(--accent-gold)">8. Yagya aur Pujan</h4>
+          <p>Vaidik yagya aur pooja-vidhi mein shamil hona.</p>
+          <h4 style="color: var(--accent-gold)">9. Akhand Hanuman Chalisa</h4>
+          <p>Milkar lagataar Hanuman Chalisa ka paath karna.</p>
+        </div>
+        <!-- Highlight -->
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>Mukhya Seekhein</h3>
+            <div class="blank-space" style="min-height: 110px">
+              <h3>Maharaj ji ki kuch zaroori seekhein</h3>
+              <h4 style="color: var(--accent-gold)">
+                • Ram naam ko apni daily life ka hissa banayein
+              </h4>
+              <p>
+                Maharaj ji ne “Shri Ram Jai Ram Jai Jai Ram” mantra ka jaap
+                karne par zor diya. Jaap itni awaaz mein karein ki aap khud apne
+                kaanon se sun sakein. Isse dhyaan naam par tikane mein madad mil
+                sakti hai.
+              </p>
+              <h4 style="color: var(--accent-gold)">
+                • Perfect time ka wait mat kijiye
+              </h4>
+              <p>
+                Yeh sochkar naam lena mat taalte rahiye ki pehle sab kuch theek
+                ho, phir bhakti shuru karunga. Mushkil din ho ya mann mein
+                sawaal, chhoti si shuruaat aaj se bhi ki ja sakti hai.
+              </p>
+              <h4 style="color: var(--accent-gold)">• Teen simple niyam</h4>
+              <p>
+                Niyamit upasana, sabko prem se bhojan karana (Annadan), aur Ram
+                naam ka jaap — yeh teen baatein Maharaj ji ki shiksha mein khaas
+                mahatva rakhti hain.
+              </p>
+              <h4 style="color: var(--accent-gold)">
+                • Family aur zimmedariyon ke saath bhi bhakti
+              </h4>
+              <p>
+                Bhakti ke liye ghar-parivaar chhodna zaroori nahi. Apni
+                zimmedari imaandari se nibhayein aur “sab kuch main hi kar raha
+                hoon” ya “yeh sirf mera hai” jaise ahankaar ko kam karne ki
+                koshish karein.
+              </p>
+              <h4 style="color: var(--accent-gold)">
+                • Jo hai, uski kadar karein
+              </h4>
+              <p>
+                Sukh aur mushkil — dono waqt dhairya aur santosh banaye rakhne
+                ki koshish karein. Apni zarooratein imaandari se poori karna aur
+                jo mila hai uske liye grateful rehna bhi jeevan ki ek badi seekh
+                hai.
+              </p>
+              <h4 style="color: var(--accent-gold)">• Prem, daya aur seva</h4>
+              <p>
+                Har kisi ke saath pyaar aur samman se pesh aayein. Zarooratmand
+                logon ki madad karna aur seva karte waqt dikhawa ya ahankaar na
+                rakhna bhi bhakti ka hissa hai.
+              </p>
+            </div>
+          </div>
+        </div>
+        <br />
+      </section>
+      <!-- ===========================================
+        Image marque: All Maharaj Images in left to right hovering 
+        ===============================================-->
+      <marquee direction="right" scrollamount="12">
+        <img
+          src="imgs/guruji1.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src="imgs/maharaj1.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src="imgs/guruji2.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            object-position: 75% center;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src="imgs/maharaj2.png"
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+      </marquee>
+      <!-- ===============================================================
+         SECTION 2: SAMSYA CHARCHA KE BAARE MEIN
+         =============================================================== -->
+      <section class="glass-card section-box" id="samsya-charcha">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 02</span>
+            <h2 class="section-title">
+              Samasya Charcha: Dil ki baat, samajhdari ke saath
+            </h2>
+          </div>
+        </div>
+        <!-- samasya charcha likhayegi yhaa -->
+        <div class="blank-space">
+          <span class="blank-space-label">Samasya Charcha</span>
+          <p>
+            Kabhi-kabhi life mein aise sawaal ya pareshaniyan aati hain jinhe
+            lekar hum confused feel karte hain. Samasya Charcha ek aisi jagah ka
+            idea hai jahan rozmarra ki ya spiritual problems par khulkar baat ki
+            ja sake aur unhe samajhne ke liye practical, dharmik nazariya mil
+            sake.
+          </p>
+          <h4 style="color: var(--accent-gold)">
+            Yahan kin topics par baat ho sakti hai?
+          </h4>
+          <h3 style="color: #e8a86b">• Daily life aur family matters</h3>
+          <p>
+            Ghar ke matbhed, stress, tension ya kisi mushkil decision ke waqt
+            shaant rehne ke tareeke.
+          </p>
+          <h3 style="color: #e8a86b">• Bhakti aur sadhana se jude sawaal</h3>
+          <p>
+            Jaise: “Jaap karte waqt mann bhatakta hai, toh kya karun?” ya
+            “Padhai, job aur family ke beech bhakti ke liye time kaise
+            nikalein?”
+          </p>
+          <h3 style="color: #e8a86b">• Maharaj ji ki seekh se guidance</h3>
+          <p>
+            Gondavale Dham ki parampara mein Ram naam, santosh aur vivek ke
+            saath jeevan ki pareshaniyon ko samajhne par zor diya jata hai.
+            Maqsad hai mann ko sahara dena aur sahi soch ke saath agla kadam
+            samajhna.
+          </p>
+        </div>
+        <!-- Discussion Topic 1 -->
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>Topic 1</h3>
+            <div class="blank-space" style="min-height: 120px">
+              <h3>Ek common situation: Jaap ke waqt mann bhatakta hai</h3>
+              <p>
+                <strong>Sawaal:</strong> “Main Bhagwan ka naam lena chahta hoon,
+                lekin jaise hi jaap ke liye baithta hoon, mann kabhi padhai,
+                kabhi ghar aur kabhi future ki tension mein chala jata hai. Kya
+                aise jaap karne ka koi fayda hai?”
+              </p>
+              <h3>Charcha: Mann bhatke toh kya karein?</h3>
+              <p>
+                Sabse pehle, khud ko blame mat kijiye. Mann ka bhatakna ek
+                common experience hai. Iska matlab yeh nahi ki aap fail ho gaye.
+                Maharaj ji ki seekh ko simple shabdon mein samjhein: ekagrata
+                pehle se hona zaroori nahi; regular practice se dheere-dheere
+                aati hai.
+              </p>
+              <h4>1. Thoughts se ladne ki zaroorat nahi</h4>
+              <p>
+                Koi purani baat ya naya thought aaye, toh uske peeche poori
+                kahani banana shuru na karein. Dheere se apna dhyaan wapas Ram
+                naam par le aayein.
+              </p>
+              <h4>2. Naam ko bolkar suniye</h4>
+              <p>
+                Shuruaat mein dheere-dheere bolkar jaap karein aur apni awaaz
+                khud sunein. Isse dhyaan ko ek simple focus milta hai.
+              </p>
+              <h4>
+                3. Sirf jaap ke time nahi, daily life mein bhi yaad rakhein
+              </h4>
+              <p>
+                Chhote kaam karte waqt bhi kabhi-kabhi Ram naam yaad kar sakte
+                hain — jaise padhai shuru karne se pehle, walk karte waqt ya
+                kisi kaam ke beech break mein.
+              </p>
+              <h4>4. Khud ko number se judge mat kijiye</h4>
+              <p>
+                Yeh mat giniye ki aaj kitne thoughts aaye. Bas itna dekhiye ki
+                mann bhatakne ke baad aapne pyaar se dhyaan wapas laaya ya nahi.
+              </p>
+              <h3>Yaad rakhne wali baat</h3>
+              <p>
+                Jaap ko ek practice samjhein, competition nahi. Jab bhi dhyaan
+                bhatke, bina gussa kiye phir se naam par laut aayein. Chhote
+                steps bhi meaningful hote hain.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===============================================================
+         Marqee: Dhaaamm ki picss 
+         ================================================================-->
+      <marquee direction="right" scrollamount="12">
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            object-position: 75% center;
+            margin-right: 15px;
+          "
+        />
+        <img
+          src=""
+          style="
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            margin-right: 15px;
+          "
+        />
+      </marquee>
+      <!-- ===============================================================
+         SECTION 3: NITI VACHAN KI STORYYYYYYYYYYYY
+         =============================================================== -->
+      <section class="glass-card section-box" id="niti-vachan">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 03</span>
+            <h2 class="section-title">
+              Niti Vachan Stories: Chhoti Kahani, Badi Seekh
+            </h2>
+          </div>
+        </div>
+        <div class="quote-banner">
+          <!-- WRITE QUOTE HERE -->
+          <i
+            >Halaat perfect hone ka wait mat kijiye. Aaj ek chhota sa achha
+            kadam uthaaiye — dheere-dheere raasta banega.</i
+          >
+        </div>
+        <!--Story Cards -->
+        <div class="grid-3">
+          <article class="sub-card">
+            <h3>Kahani 1: Sachche Bhaav se Ram Naam</h3>
+            <div class="blank-space" style="min-height: 160px">
+              Ek bhakt Maharaj ji ke paas aaya. Usne kaha, “Main roz Ram naam
+              leta hoon, lekin mera mann baar-baar bhatak jata hai. Kya bina
+              poore dhyaan ke jaap karna theek hai?”
+              <p>
+                Maharaj ji ne samjhaya ki mann ka bhatakna shuruaat mein ho
+                sakta hai. Is wajah se achhi practice chhod dena zaroori nahi.
+                Jaise koi bhi achhi aadat regular practice se banti hai, waise
+                hi naam-smaran mein bhi dheere-dheere mann judne lagta hai.
+              </p>
+              <h3>Is kahani ki seekh:</h3>
+              <p>
+                Shuruaat perfect honi zaroori nahi. Achhi aadat ko regular
+                banaye rakhein aur patience ke saath aage badhein.
+              </p>
+            </div>
+          </article>
+          <article class="sub-card">
+            <h3>Kahani 2: Annadaan aur Sachchi Seva</h3>
+            <div class="blank-space" style="min-height: 160px">
+              Ek baar sukhe ke kaaran aas-paas ke gaon mein anaj ki kami ho
+              gayi. Maharaj ji ne math mein logon ke liye bhojan ki vyavastha
+              karwayi, taaki koi bhookha na rahe.
+              <p>
+                Ek dhanvaan vyakti ne bahut saara anaj aur paisa daan kiya.
+                Wahin ek vriddh mahila roz bina kisi dikhave ke aakar rasoi mein
+                madad karti thi. Maharaj ji ne samjhaya ki daan aur seva dono
+                mahatvapurn hain, lekin seva ke saath ahankaar nahi hona
+                chahiye. Sachchi seva prem aur vinamrata se hoti hai.
+              </p>
+              <h3>Is kahani ki seekh:</h3>
+              <p>
+                Madad karte waqt “maine kiya” ka ghamand nahi, balki prem aur
+                vinamrata rakhein.
+              </p>
+            </div>
+          </article>
+          <article class="sub-card">
+            <h3>Kahani 3: Santosh Mein Hi Asli Sukh</h3>
+            <div class="blank-space" style="min-height: 160px">
+              Ek vyapari ke paas achha ghar aur kaam tha, phir bhi woh hamesha
+              pareshan rehta tha. Usne Maharaj ji se kaha, “Mere paas bahut kuch
+              hai, phir bhi mann ko shanti nahi milti.”
+              <p>
+                Maharaj ji ne paani se bhara lota dikhakar samjhaya: jab bartan
+                bhar chuka ho, toh aur paani daalne par woh bahar girta hai. Isi
+                tarah, agar hum hamesha aur zyada paane ke peeche bhaagte
+                rahein, toh jo paas hai uski khushi mehsoos nahi kar paate.
+              </p>
+              <h3>Is kahani ki seekh:</h3>
+              <p>
+                Mehnat zaroor karein, lekin jo mila hai uski kadar bhi karein.
+                Santosh aur gratitude se mann ko sukoon mil sakta hai.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <!-- 3. FOOTER -->
+    <footer class="glass-card">
+      <p>
+        <strong>Gondavale Dham</strong> — Shanti, Bhakti aur Jeevan ki Seekh
+      </p>
+      <p style="margin-top: 6px; font-size: 0.82rem; opacity: 0.75">
+        © Reserved with Gondavale Dham 2025-26 ||
+        <i aria-hidden="true" class="fa fa-github"> shreshth-yeotikar</i>
+      </p>
+    </footer>
+    <script>
+      const box = document.getElementById("box");
+      box.showModal();
+
+      function hide_dialog() {
+        box.close();
+      }
+
+      function go_dialog() {
+        box.close();
+        window.location.href = "hindi.html";
+      }
+
+      function change_lang() {
+        window.location.href = "index.html";
+      }
+
+      function change_bhasha() {
+        window.location.href = "hindi.html";
+      }
+    </script>
+  </body>
+</html>
