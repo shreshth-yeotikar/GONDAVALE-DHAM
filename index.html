@@ -336,6 +336,29 @@
         background: #ff9800;
         color: #1e1326;
       }
+
+      #btn-story1 {
+        background: #fbbf24;
+        border: none;
+        width: 100px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      #btn-story1:hover {
+        transform: scale(5px);
+        background: #f97316;
+        color: #1f2937;
+      }
+
+      #btn-story1:focus-visible {
+        outline: 2px solid #1f2937;
+        outline-offset: 2px;
+      }
     </style>
   </head>
   <body>
@@ -695,6 +718,16 @@
         <!--Story Cards -->
         <div class="grid-3">
           <article class="sub-card">
+            <video
+              controls
+              width="720"
+              preload="metadata"
+              id="story1"
+              style="width: 100%; display: none"
+            >
+              <source src="videos/Story 1.mp4" type="video/mp4" />
+            </video>
+            <button id="btn-story1" onclick="flip1()">Click to Video</button>
             <h3>Kahani 1: Sachche Bhaav se Ram Naam</h3>
             <div class="blank-space" style="min-height: 160px">
               Ek bhakt Maharaj ji ke paas aaya. Usne kaha, “Main roz Ram naam
@@ -784,6 +817,13 @@
 
       function change_bhasha() {
         window.location.href = "hindi.html";
+      }
+
+      const video1 = document.getElementById("story1");
+      const story1 = document.getElementById("content1");
+      function flip1() {
+        video1.style = "display: flex;width: 100%;";
+        story1.style = "display: none;";
       }
     </script>
   </body>
